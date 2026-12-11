@@ -150,6 +150,7 @@ Una vez que el stack está arriba y accesible:
 8. **Bazarr** — `Settings → Sonarr/Radarr → Connect` (pegá la API key de cada app).
 9. **Jellyseerr** — conectalo a Jellyfin (API key en `Dashboard → API Keys`) y a Sonarr/Radarr.
 10. **Wizarr** — generá links de invitación desde la UI web para sumar amigos o familia.
+11. **(Opcional) Contenido infantil con audio dual** — `bash scripts/configure-dual-audio.sh` crea en Sonarr/Radarr el perfil `Infantil (Dual)` (idioma original + español). Ver [`docs/AUDIO_DUAL.md`](docs/AUDIO_DUAL.md) para conectarlo con Jellyseerr y Jellyfin.
 
 ## Operaciones diarias
 
@@ -213,8 +214,11 @@ media-stack/
 │       └── music/
 ├── scripts/
 │   ├── init-data-dirs.sh         # crea la estructura de data/ (idempotente)
-│   └── configure-base-urls.sh    # setea los subpaths en cada app post-boot
+│   ├── configure-base-urls.sh    # setea los subpaths en cada app post-boot
+│   ├── configure-dual-audio.sh   # perfil "Infantil (Dual)" en Sonarr/Radarr
+│   └── configure-dual-audio.py   # (lo usa el .sh; habla con la API de los *arr)
 ├── docs/
+│   ├── AUDIO_DUAL.md             # contenido infantil con audio original + español
 │   ├── DATA_LAYOUT.md            # explica por qué la estructura sigue TRaSH Guides
 │   └── INDEXERS.md               # setup detallado de Jackett, FlareSolverr e indexers
 ├── architecture.excalidraw       # diagrama top-down del stack
